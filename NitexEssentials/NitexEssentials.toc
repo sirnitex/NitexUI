@@ -1,0 +1,64 @@
+## Interface: 120105, 120107, 16001
+## Title: |cffe6b84aNitex|r Essentials
+## Notes: Lightweight, modular essentials. Everything is off by default. /nitex
+## Author: Nitex
+## Version: 0.13.2
+## SavedVariables: NitexEssentialsDB
+## IconTexture: Interface\AddOns\NitexEssentials\Media\LogoGold
+## AddonCompartmentFunc: NitexEssentials_OnAddonCompartmentClick
+
+Core\Init.lua
+Core\Database.lua
+Core\Modules.lua
+Core\Serializer.lua
+
+UI\Theme.lua
+UI\Widgets.lua
+UI\Dialogs.lua
+UI\Options.lua
+
+Modules\General\General.lua
+Modules\General\Profiles.lua
+Modules\General\Minimap.lua
+Modules\General\Opacity.lua
+
+Modules\Interface\Interface.lua
+Modules\Interface\General.lua
+Modules\Interface\Character.lua
+Modules\Interface\Minimap.lua
+Modules\Interface\Tooltip.lua
+Modules\Interface\DataBar.lua
+Modules\Interface\Page.lua
+
+Modules\UnitFrames\UnitFrames.lua
+Modules\UnitFrames\Player.lua
+Modules\UnitFrames\Target.lua
+Modules\UnitFrames\Focus.lua
+Modules\UnitFrames\Page.lua
+
+Modules\ActionBars\ActionBars.lua
+Modules\ActionBars\Mouseover.lua
+Modules\ActionBars\Page.lua
+
+Modules\Nameplates\Nameplates.lua
+Modules\Nameplates\General.lua
+Modules\Nameplates\Colors.lua
+Modules\Nameplates\Threat.lua
+Modules\Nameplates\Page.lua
+
+Modules\DamageMeter\DamageMeter.lua
+Modules\DamageMeter\Bars.lua
+Modules\DamageMeter\Snap.lua
+Modules\DamageMeter\Style.lua
+Modules\DamageMeter\Page.lua
+
+Modules\QualityOfLife\QualityOfLife.lua
+Modules\QualityOfLife\Hide.lua
+Modules\QualityOfLife\GroupFinder.lua
+Modules\QualityOfLife\Merchant.lua
+Modules\QualityOfLife\Page.lua
+
+Modules\Forever\Forever.lua
+Modules\Forever\Threat.lua
+Modules\Forever\Reminders.lua
+Modules\Forever\Page.lua

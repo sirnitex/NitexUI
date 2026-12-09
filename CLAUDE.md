@@ -5,7 +5,7 @@ Read this file at the start of every session. These rules are standing instructi
 
 - GitHub repo: https://github.com/sirnitex/NitexUI
 - Addon name (in game): **NitexEssentials**, slash command `/nitex`
-- Current version: 0.1.0
+- Current version: 0.13.2 (baseline imported from the owner's install; the 0.1.0 shown in the mock-up is just placeholder text)
 
 ## Non-negotiable rules
 
@@ -15,7 +15,10 @@ Read this file at the start of every session. These rules are standing instructi
 4. **FPS and performance always come first.** Avoid OnUpdate loops, per-frame work, garbage-creating code in hot paths, and unnecessary event registrations. Prefer event-driven code, cache API results, and hook sparingly. If a feature costs performance, say so and ask.
 5. **A disabled setting or module does NOTHING.** When off, it registers no events, creates no frames, installs no hooks and runs no code. Enabling it should work with `/reload` or live, but disabled means zero footprint.
 6. **Modules are independent.** Each module works on its own, has no dependency on other modules, and can be removed without breaking the rest. The core only provides loading, saved variables and the options window.
-7. **Always update the owner's local addon folder directly with each new version** (the WoW `Interface\AddOns\NitexEssentials` folder on the owner's PC), in addition to pushing to GitHub.
+7. **Always update the owner's local addon folders directly with each new version**, in addition to pushing to GitHub. Both installs get the same files:
+   - `G:\World of Warcraft\_retail_\Interface\AddOns\NitexEssentials`
+   - `G:\World of Warcraft\_forever_\Interface\AddOns\NitexEssentials`
+8. **Must work on both Retail and Forever.** One codebase, both clients. The `.toc` lists both interface versions (currently `## Interface: 120105, 120107, 16001`). Guard any API that differs between clients instead of forking the code.
 
 ## Design
 
@@ -39,15 +42,16 @@ Read this file at the start of every session. These rules are standing instructi
 
 ## Architecture guidelines
 
-- One folder `NitexEssentials/` containing the `.toc`, `Core/`, `Modules/` and `Media/`.
+- The addon lives in `NitexEssentials/` at the repo root (this is the folder that gets copied into AddOns). Layout: `NitexEssentials.toc`, `Core/`, `UI/`, `Modules/`, `Media/`.
+- Existing modules at baseline: General, Interface, UnitFrames, ActionBars, Nameplates, DamageMeter, QualityOfLife, Forever. Everything is off by default.
 - Each module lives in its own file under `Modules/` and registers itself with the core. The core only calls a module's `Enable()` when its saved setting is on, and its `Disable()` must fully undo everything.
 - Saved variables in one table, per-module sub-tables, with defaults applied only for modules that are loaded.
 - Target the current retail interface version in the `.toc`.
 
 ## Workflow checklist (every change)
 
-1. Confirm the change respects rules 2-6 (ask if it needs a custom system).
+1. Confirm the change respects rules 2-6 and 8 (ask if it needs a custom system).
 2. Update version number in the `.toc`, the options window header and this file if it changed.
 3. Commit with a clear message and push to `NitexUI` on GitHub.
-4. Copy the new version into the owner's local `Interface\AddOns\NitexEssentials` folder.
+4. Copy the new version into BOTH local AddOns folders listed in rule 7.
 5. Tell the owner what changed and that `/reload` is needed.
