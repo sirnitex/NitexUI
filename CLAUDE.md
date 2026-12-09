@@ -6,7 +6,7 @@ Read this file at the start of every session. These rules are standing instructi
 - GitHub repo: https://github.com/sirnitex/NitexUI
 - Addon name (in game): **NitexUI**, slash command `/nitex`
 - **Starting from scratch.** Do NOT use, copy or build on any previous "NitexEssentials" addon or code. That name is retired.
-- Current version: 0.1.0 (nothing built yet)
+- Current version: 0.1.0
 
 ## Non-negotiable rules
 
@@ -47,6 +47,22 @@ Read this file at the start of every session. These rules are standing instructi
 - Each module lives in its own file under `Modules/` and registers itself with the core. The core only calls a module's `Enable()` when its saved setting is on, and its `Disable()` must fully undo everything.
 - Saved variables in one table, per-module sub-tables, with defaults applied only for modules that are loaded.
 - Target the current retail interface version in the `.toc`.
+
+## Code structure (as built in 0.1.0)
+
+- `Core/Init.lua`: namespace, module registry (`NUI:NewModule`), login flow, `/nitex`, AddOns compartment click. Only registers ADDON_LOADED and PLAYER_LOGIN, then releases them.
+- `Core/Database.lua`: `NitexUIDB` with `profiles`, `profileKeys` (one profile per character) and `ui` (window position).
+- `Core/Profiles.lua`: switch, create, copy, reset, delete, export, import.
+- `UI/`: `Theme.lua`, `Widgets.lua` (only plain Blizzard frame types, no OnUpdate), `Window.lua` (built lazily on first `/nitex`).
+- `Modules/General`: homepage (status, login message option, reset window position, command list).
+- `Modules/Profiles`: the profile page. `General` and `Profiles` are `alwaysOn` core pages with no Enabled checkbox.
+
+### Writing a module
+`NUI:NewModule(key, { title, desc, order, defaults, OnEnable(db), OnDisable(), OnProfileChanged(db), BuildOptions(page), Refresh(page) })`.
+`enabled = false` is added to `defaults` automatically. `OnDisable` must undo everything `OnEnable` did. Add the file to the `.toc`.
+
+### Profile sharing
+Export/import uses Blizzard's own `C_EncodingUtil` (CBOR, deflate, base64), string prefix `!NUI1!`. Imported data is filtered against each module's `defaults` (known keys and matching types only). If a client has no `C_EncodingUtil`, sharing is switched off. Adding our own serializer for those clients needs the owner's permission (rule 3).
 
 ## Workflow checklist (every change)
 
